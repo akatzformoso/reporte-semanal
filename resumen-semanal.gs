@@ -148,15 +148,21 @@ function armarHtml(resp, filas, val) {
   // Cronograma: es UNO por supervisor (lo carga en cualquiera de sus reportes),
   // así que se agrupa por supervisor y se toma el primero con contenido.
   const cronPorSup = {};
+  const supsSemana = {};
   filas.forEach(f => {
     const sup = val(f, 'supervisor') || '(sin nombre)';
+    supsSemana[sup] = true;
     if (!cronPorSup[sup] && tieneContenido(val(f, 'cronograma'))) cronPorSup[sup] = val(f, 'cronograma');
   });
-  if (Object.keys(cronPorSup).length) {
+  const sinCron = Object.keys(supsSemana).filter(s => !cronPorSup[s]);
+  if (Object.keys(cronPorSup).length || sinCron.length) {
     h += seccion('🗓 Cronograma próxima semana (por supervisor)');
     Object.keys(cronPorSup).forEach(sup => {
       h += '<p><b>' + escaparHtml(sup) + ':</b><br>' + escaparHtml(cronPorSup[sup]).replace(/\n/g, '<br>') + '</p>';
     });
+    if (sinCron.length) {
+      h += '<p style="color:#dc2626"><b>❗ Sin cronograma esta semana:</b> ' + sinCron.map(escaparHtml).join(', ') + '</p>';
+    }
   }
 
   h += '<hr style="border:none;border-top:1px solid #e5e7eb;margin-top:24px">';

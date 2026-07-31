@@ -153,10 +153,11 @@
       <div class="toggle-row">
         <span class="toggle-label">¿Cargás tu cronograma en este reporte?</span>
         <div class="toggle">
-          <button id="btn-cron-si" onclick="toggleSec('cron',true)">Sí</button>
-          <button id="btn-cron-no" onclick="toggleSec('cron',false)">No</button>
+          <button id="btn-cron-si" onclick="toggleSec('cron',true);document.getElementById('cron-aviso').style.display='none'">Sí</button>
+          <button id="btn-cron-no" onclick="toggleSec('cron',false);document.getElementById('cron-aviso').style.display='block'">No</button>
         </div>
       </div>
+      <div id="cron-aviso" style="display:none; background:#fdf3e0; border:1.5px solid #f0d9a8; border-radius:12px; padding:10px 14px; font-size:0.83rem; color:#8a6d1f;">⚠️ Acordate de cargar tu cronograma en <b>uno</b> de tus reportes de hoy. Si no lo cargás en ninguno, tu semana queda sin agenda en el resumen del lunes.</div>
       <div id="cron-block" style="display:none">
         <div class="field"><label>Lunes</label><input type="text" id="cron_lun" placeholder="Ej: Rivera — visita de supervisión + reunión con la dirección"></div>
         <div class="field"><label>Martes</label><input type="text" id="cron_mar"></div>
@@ -480,6 +481,10 @@
     const srv=document.getElementById('servicio').value;
     const fch=document.getElementById('fecha').value;
     if(!sup||!srv||!fch){alert('Completá Supervisor, Servicio y Fecha antes de enviar.');return;}
+    if(state.cron===undefined||state.cron===null){alert('Falta responder la pregunta del Cronograma Próxima Semana: ¿lo cargás en este reporte? (Sí o No)');return;}
+    if(state.cron && !['cron_lun','cron_mar','cron_mie','cron_jue','cron_vie'].some(id=>document.getElementById(id).value.trim())){
+      alert('Marcaste "Sí" en el cronograma pero no completaste ningún día. Cargá al menos uno o marcá "No".');return;
+    }
 
     let ausT = state.aus===false?'  Sin ausencias.\n':'';
     if(state.aus){
@@ -648,6 +653,7 @@ ${cobT}
       document.getElementById(`${k}-block`).style.display='none';
     });
     ['aus-container','menu-container','ecoord-container','epend-container','urg-container','cob-container'].forEach(id=>document.getElementById(id).innerHTML='');
+    document.getElementById('cron-aviso').style.display='none';
     document.querySelectorAll('.chk-item').forEach(el=>{el.classList.remove('checked');el.querySelector('input').checked=false;});
     document.getElementById('chk-counter').textContent='0 de 5 completados';
     document.getElementById('chk-fm-counter').textContent='0 de 2 completados';
