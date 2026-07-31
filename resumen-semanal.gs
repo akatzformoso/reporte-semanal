@@ -40,6 +40,83 @@ const CONFIG = {
   nombreHoja: 'Reportes',
 };
 
+// Supervisores para el recordatorio del viernes (email + servicios a su cargo
+// + a quién va la copia). Rivera, Vichadero y Tranqueras quedan fuera hasta
+// que tengan supervisor asignado.
+const SUPERVISORES = [
+  { nombre: 'Carla Mora', email: 'cmora@ble.com.uy',
+    servicios: ['Ansina', 'Liceo 6 TBO', 'Liceo 4 TBO'], copia: 'akatzformoso@gmail.com' },
+  { nombre: 'Martina Bentancor', email: 'mbentancor@ble.com.uy',
+    servicios: ['San Gregorio', 'La Paloma', 'Paso de los Toros'], copia: 'akatzformoso@gmail.com' },
+  { nombre: 'Héctor Dutra', email: 'hdutra@ble.com.uy',
+    servicios: ['Liceo 4 Melo', 'Liceo 5 Melo', 'UTU Melo'], copia: 'ximenaboragno@gmail.com' },
+  { nombre: 'Juan Pablo Gruenbergue', email: 'jpgurengbergue@ble.com.uy',
+    servicios: ['Liceo Treinta y Tres', 'Liceo Santa Clara', 'Liceo Cerro Chato'], copia: 'ximenaboragno@gmail.com' },
+  { nombre: 'Mariana Cannosa', email: 'mcanosa@ble.com.uy',
+    servicios: ['Liceo Pintadito'], copia: 'ximenaboragno@gmail.com' },
+  { nombre: 'Lucía Machado', email: 'lmachado@ble.com.uy',
+    servicios: ['Liceo Young 2', 'Liceo San Javier'], copia: 'ximenaboragno@gmail.com' },
+];
+
+/**
+ * RECORDATORIO DEL VIERNES — corre los viernes a las 17:00.
+ * Avisa a cada supervisor qué servicios suyos aún no reportaron esta semana,
+ * con copia a su coordinadora.
+ */
+function recordatorioViernes() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const hoja = ss.getSheetByName(CONFIG.nombreHoja) || ss.getSheets()[0];
+  const datos = hoja.getDataRange().getValues();
+  if (datos.length < 1) return;
+
+  const headers = datos[0].map(h => normalizar(h));
+  const colServicio = headers.indexOf('servicio');
+  const colFecha = headers.indexOf('fecha');
+  if (colServicio === -1 || colFecha === -1) return;
+
+  // Lunes de esta semana a las 00:00
+  const ahora = new Date();
+  const lunes = new Date(ahora);
+  lunes.setDate(ahora.getDate() - ((ahora.getDay() + 6) % 7));
+  lunes.setHours(0, 0, 0, 0);
+
+  const reportados = {};
+  for (let i = 1; i < datos.length; i++) {
+    const f = parsearFecha(datos[i][colFecha]);
+    if (f && f >= lunes) reportados[String(datos[i][colServicio]).trim()] = true;
+  }
+
+  SUPERVISORES.forEach(s => {
+    if (s.email.indexOf('@') === -1) return;
+    const faltan = s.servicios.filter(x => !reportados[x]);
+    if (!faltan.length) return;
+    MailApp.sendEmail({
+      to: s.email,
+      cc: s.copia,
+      subject: '⏰ Recordatorio: Reporte Semanal pendiente',
+      htmlBody: '<div style="font-family:Segoe UI,Arial,sans-serif;color:#1f2937;max-width:560px">'
+        + '<p>Hola ' + escaparHtml(s.nombre.split(' ')[0]) + ',</p>'
+        + '<p>Todavía no recibimos tu Reporte Semanal de:</p>'
+        + '<ul>' + faltan.map(x => '<li><b>' + escaparHtml(x) + '</b></li>').join('') + '</ul>'
+        + '<p>Completalo antes del cierre del día acá 👉 '
+        + '<a href="https://akatzformoso.github.io/reporte-semanal/">Formulario de Reporte Semanal</a></p>'
+        + '<p style="font-size:12px;color:#6b7280">Mensaje automático del Sistema de Reporte Semanal.</p></div>',
+    });
+  });
+}
+
+/** Programa el recordatorio automático todos los viernes entre las 17:00 y las 18:00. */
+function crearDisparadorViernes() {
+  ScriptApp.getProjectTriggers().forEach(t => {
+    if (t.getHandlerFunction() === 'recordatorioViernes') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('recordatorioViernes')
+    .timeBased()
+    .onWeekDay(ScriptApp.WeekDay.FRIDAY)
+    .atHour(17)
+    .create();
+}
+
 // ============================================================
 
 function enviarResumenSemanal() {
