@@ -50,7 +50,7 @@ const SUPERVISORES = [
     servicios: ['San Gregorio', 'La Paloma', 'Paso de los Toros'], copia: 'akatzformoso@gmail.com' },
   { nombre: 'Héctor Dutra', email: 'hdutra@ble.com.uy',
     servicios: ['Liceo 4 Melo', 'Liceo 5 Melo', 'UTU Melo'], copia: 'ximenaboragno@gmail.com' },
-  { nombre: 'Juan Pablo Gruenbergue', email: 'jpgurengbergue@ble.com.uy',
+  { nombre: 'Juan Pablo Gruenbergue', email: 'jpgruenbergue@ble.com.uy',
     servicios: ['Liceo Treinta y Tres', 'Liceo Santa Clara', 'Liceo Cerro Chato'], copia: 'ximenaboragno@gmail.com' },
   { nombre: 'Mariana Cannosa', email: 'mcanosa@ble.com.uy',
     servicios: ['Liceo Pintadito'], copia: 'ximenaboragno@gmail.com' },
