@@ -179,7 +179,7 @@ function seccion(titulo) {
 function tieneContenido(texto) {
   const t = String(texto || '').trim();
   if (!t) return false;
-  const vacios = ['sin ', '(sin', '(no indicado)', '—', '-'];
+  const vacios = ['sin ', '(sin', '(no indicado)', '(no respondido)', 'no aplica', 'no es cierre', '—', '-'];
   const tl = t.toLowerCase();
   return !vacios.some(v => tl.indexOf(v) === 0);
 }

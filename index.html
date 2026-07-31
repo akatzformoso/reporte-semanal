@@ -565,21 +565,28 @@
     // Enviar datos al servidor
     const SCRIPT_URL = "https://formspree.io/f/xpqbyyep";
     const SHEET_URL = "https://script.google.com/macros/s/AKfycbyrBu7VUGMcCKC_lxFFZdHXyjKZoc2JgloYMShJaTFNFEQfmFg6h0LCuBOLQkagPE4N/exec";
+    // Ninguna columna de la planilla queda vacía: si algo no aplica o no se
+    // respondió, se escribe explícitamente.
+    const siNo = v => v===true ? "Sí" : v===false ? "No" : "(no respondido)";
     const payload = {
       fecha: fmtDate(fch), supervisor: sup, servicio: srv,
-      novedades: document.getElementById('novedades').value.trim(),
-      pendientes: document.getElementById('pendientes').value.trim(),
+      novedades: document.getElementById('novedades').value.trim() || "—",
+      pendientes: document.getElementById('pendientes').value.trim() || "—",
       cronograma: cronT,
-      ausencias: ausT, hayPAE: state.pae ? "Sí" : "No",
-      paeServicio: document.getElementById('pae-servicio').value,
-      paeNovedades: document.getElementById('pae-novedades').value.trim(),
-      hayMP: state.mp ? "Sí" : "No",
-      mpObs: document.getElementById('mp-obs').value.trim(),
-      hayMenu: state.menu ? "Sí" : "No", menuDetalle: menuT,
-      enviosCoordinar: ecoordT, enviosPendientes: ependT,
+      ausencias: ausT || "  (no respondido)\n",
+      hayPAE: siNo(state.pae),
+      paeServicio: state.pae ? (document.getElementById('pae-servicio').value || "(no indicado)") : "No aplica",
+      paeNovedades: state.pae ? (document.getElementById('pae-novedades').value.trim() || "(sin detalle)") : "No aplica",
+      hayMP: siNo(state.mp),
+      mpObs: state.mp ? (document.getElementById('mp-obs').value.trim() || "(sin detalle)") : "No aplica",
+      hayMenu: siNo(state.menu),
+      menuDetalle: menuT || "  (no respondido)\n",
+      enviosCoordinar: ecoordT || "  (no respondido)\n",
+      enviosPendientes: ependT || "  (no respondido)\n",
       checklist: getChkStatus(chkSemanaItems),
-      finMes: state.fm ? getChkStatus(chkFinMesItems) : "",
-      urgencias: urgT, cobros: cobT
+      finMes: state.fm ? getChkStatus(chkFinMesItems) : "No es cierre de mes",
+      urgencias: urgT || "  (no respondido)\n",
+      cobros: cobT || "  (no respondido)\n"
     };
 
     // Enviar email via Formspree
