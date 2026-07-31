@@ -105,6 +105,59 @@ function recordatorioViernes() {
   });
 }
 
+// ============================================================
+// RECORDATORIO DE CIERRE DE MES — último día hábil, 8:00 AM
+// Editá esta lista con las tareas que deben quedar cerradas:
+const TAREAS_CIERRE = [
+  'Enviar los anexos del mes',
+  'Enviar los consumos del mes',
+  'Dejar todas las facturas del mes cargadas',
+  'Stock y correcciones de OC al día',
+];
+
+function recordatorioCierreMes() {
+  if (!esUltimoDiaHabil(new Date())) return; // los demás días no hace nada
+  const lista = TAREAS_CIERRE.map(t => '<li><b>' + escaparHtml(t) + '</b></li>').join('');
+  SUPERVISORES.forEach(s => {
+    if (s.email.indexOf('@') === -1) return;
+    MailApp.sendEmail({
+      to: s.email,
+      cc: s.copia,
+      subject: '📅 Hoy es cierre de mes — tareas que deben quedar cerradas',
+      htmlBody: '<div style="font-family:Segoe UI,Arial,sans-serif;color:#1f2937;max-width:560px">'
+        + '<p>Hola ' + escaparHtml(s.nombre.split(' ')[0]) + ',</p>'
+        + '<p>Hoy es el <b>último día hábil del mes</b>. Antes del cierre del día tienen que quedar completas:</p>'
+        + '<ul>' + lista + '</ul>'
+        + '<p>Acordate también de marcar "Cierre de mes: Sí" en tu Reporte Semanal de esta semana.</p>'
+        + '<p style="font-size:12px;color:#6b7280">Mensaje automático del Sistema de Reporte Semanal.</p></div>',
+    });
+  });
+}
+
+function esUltimoDiaHabil(d) {
+  const dow = d.getDay();
+  if (dow === 0 || dow === 6) return false; // sábado o domingo no son hábiles
+  const y = d.getFullYear(), m = d.getMonth();
+  const ultimoDia = new Date(y, m + 1, 0).getDate();
+  for (let dia = d.getDate() + 1; dia <= ultimoDia; dia++) {
+    const dw = new Date(y, m, dia).getDay();
+    if (dw !== 0 && dw !== 6) return false; // queda otro día hábil este mes
+  }
+  return true;
+}
+
+/** Programa el chequeo diario de las 8:00 (solo envía el último día hábil). */
+function crearDisparadorCierreMes() {
+  ScriptApp.getProjectTriggers().forEach(t => {
+    if (t.getHandlerFunction() === 'recordatorioCierreMes') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('recordatorioCierreMes')
+    .timeBased()
+    .everyDays(1)
+    .atHour(8)
+    .create();
+}
+
 /** Programa el recordatorio automático todos los viernes entre las 17:00 y las 18:00. */
 function crearDisparadorViernes() {
   ScriptApp.getProjectTriggers().forEach(t => {
