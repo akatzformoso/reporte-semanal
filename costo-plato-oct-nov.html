@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Costo del Plato</title>
+<style>
+:root { color-scheme: light;
+  --bg:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --mut:#898781;
+  --grid:#e1e0d9; --bar:#2a78d6; --bar2:#eb6834; --chipbg:#f0efec; --warn:#92400e; --warnbg:#fff4e5;
+  --down:#006300; --up:#d03b3b; --border:rgba(11,11,11,.10); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark;
+  --bg:#0d0d0d; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --mut:#898781;
+  --grid:#2c2c2a; --bar:#3987e5; --bar2:#d95926; --chipbg:#2c2c2a; --warn:#fab219; --warnbg:#2c2410;
+  --down:#0ca30c; --up:#e66767; --border:rgba(255,255,255,.10); } }
+:root[data-theme="dark"] { color-scheme: dark;
+  --bg:#0d0d0d; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --mut:#898781;
+  --grid:#2c2c2a; --bar:#3987e5; --bar2:#d95926; --chipbg:#2c2c2a; --warn:#fab219; --warnbg:#2c2410;
+  --down:#0ca30c; --up:#e66767; --border:rgba(255,255,255,.10); }
+* { box-sizing:border-box }
+body { margin:0; padding:24px 16px 48px; background:var(--bg); color:var(--ink);
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+.wrap { max-width:860px; margin:0 auto }
+h1 { font-size:21px; margin:0 0 2px } h2 { font-size:16px; margin:28px 0 10px }
+.sub { color:var(--ink2); font-size:13px; margin-bottom:16px }
+.cards { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 6px }
+.kpi { flex:1 1 150px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 14px }
+.kpi .v { font-size:22px; font-weight:700 } .kpi .l { font-size:12px; color:var(--ink2) }
+.panel { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin:10px 0 }
+.row { display:flex; align-items:center; gap:8px; padding:3px 0 }
+.row .lbl { flex:0 0 240px; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.row.sm .lbl { flex-basis:220px; font-size:12.5px }
+.track { flex:1; display:flex; align-items:center; gap:8px }
+.bar { height:14px; background:var(--bar); border-radius:0 4px 4px 0; min-width:2px }
+.bar.b2 { background:var(--bar2) }
+.val { font-size:12px; color:var(--ink2); font-variant-numeric:tabular-nums; white-space:nowrap }
+.chip { background:var(--chipbg); color:var(--ink2); border-radius:999px; padding:1px 8px; font-size:11px }
+.warn { background:var(--warnbg); color:var(--warn); border-radius:999px; padding:1px 8px; font-size:11px; font-weight:600 }
+.depcard { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin:8px 0 }
+.dephead { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px }
+.depavg { color:var(--ink2); font-size:12.5px; font-variant-numeric:tabular-nums }
+table { width:100%; border-collapse:collapse; font-size:13px }
+th { text-align:left; color:var(--mut); font-weight:600; font-size:12px; border-bottom:1px solid var(--grid); padding:6px 8px }
+td { padding:5px 8px; border-bottom:1px solid var(--grid) }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums }
+td.mut { color:var(--ink2) } .down { color:var(--down); font-weight:600 } .up { color:var(--up); font-weight:600 }
+ul { margin:6px 0; padding-left:20px } li { margin:4px 0 }
+.note { color:var(--ink2); font-size:12.5px; line-height:1.55 }
+b.hi { font-weight:700 }
+@media (max-width:560px) {
+  .row { flex-wrap:wrap; row-gap:1px }
+  .row .lbl, .row.sm .lbl { flex:1 1 100% }
+  .track { flex:1 1 100% }
+  table { font-size:11.5px } td,th { padding:4px 4px }
+}
+</style></head><body><div class="wrap">
+
+<h1>Costo del plato por servicio — octubre y noviembre 2026</h1>
+<div class="sub">Almuerzo estándar por porción (plato principal + guarnición + postre + pan, sin platos extra) ·
+promedio del mes ponderado por porciones pedidas · 18 servicios del interior · fuente: PDF detallado del Gestor de Costos, bajado el 2/12</div>
+
+<div class="cards">
+  <div class="kpi"><div class="v">$ 66,61</div><div class="l">promedio noviembre (todos los servicios)</div></div>
+  <div class="kpi"><div class="v">$ 62,21 – $ 81,23</div><div class="l">rango: Liceo 6 Tacuarembó → Liceo Young (+31 %)</div></div>
+  <div class="kpi"><div class="v">−$ 8,80</div><div class="l">baja promedio por porción vs octubre (carne a 80 g desde el 3/11 + menú de primavera)</div></div>
+</div>
+
+<h2>Ranking noviembre — del más barato al más caro (costo real por porción)</h2>
+<div class="panel"><div class="row" title="Teórico $ 62.21 · Real $ 62.21 · 17 días · 3.185 porciones">
+      <div class="lbl">Liceo 6 Tacuarembó <span class="chip">Tacuarembó</span></div>
+      <div class="track"><div class="bar" style="width:73.2%"></div><span class="val">$ 62,21</span></div>
+    </div><div class="row" title="Teórico $ 62.68 · Real $ 62.68 · 14 días · 2.970 porciones">
+      <div class="lbl">Tranqueras <span class="chip">Rivera</span></div>
+      <div class="track"><div class="bar" style="width:73.7%"></div><span class="val">$ 62,68</span></div>
+    </div><div class="row" title="Teórico $ 63.07 · Real $ 62.92 · 15 días · 3.311 porciones">
+      <div class="lbl">Liceo 3 Rivera <span class="chip">Rivera</span></div>
+      <div class="track"><div class="bar" style="width:74.0%"></div><span class="val">$ 62,92</span></div>
+    </div><div class="row" title="Teórico $ 63.25 · Real $ 63.25 · 16 días · 2.040 porciones">
+      <div class="lbl">Liceo 4 Tacuarembó <span class="chip">Tacuarembó</span></div>
+      <div class="track"><div class="bar" style="width:74.4%"></div><span class="val">$ 63,25</span></div>
+    </div><div class="row" title="Teórico $ 63.58 · Real $ 63.58 · 17 días · 2.210 porciones">
+      <div class="lbl">Ansina <span class="chip">Tacuarembó</span></div>
+      <div class="track"><div class="bar" style="width:74.8%"></div><span class="val">$ 63,58</span></div>
+    </div><div class="row" title="Teórico $ 64.98 · Real $ 64.66 · 18 días · 2.017 porciones">
+      <div class="lbl">Paso de los Toros <span class="chip">Tacuarembó</span></div>
+      <div class="track"><div class="bar" style="width:76.1%"></div><span class="val">$ 64,66</span></div>
+    </div><div class="row" title="Teórico $ 64.73 · Real $ 64.73 · 17 días · 2.231 porciones">
+      <div class="lbl">Vichadero <span class="chip">Rivera</span></div>
+      <div class="track"><div class="bar" style="width:76.2%"></div><span class="val">$ 64,73</span></div>
+    </div><div class="row" title="Teórico $ 64.79 · Real $ 64.79 · 16 días · 2.375 porciones">
+      <div class="lbl">Liceo 1 Cerro Chato <span class="chip">Treinta y Tres</span></div>
+      <div class="track"><div class="bar" style="width:76.2%"></div><span class="val">$ 64,79</span></div>
+    </div><div class="row" title="Teórico $ 67.46 · Real $ 65.11 · 19 días · 5.480 porciones">
+      <div class="lbl">Liceo 4 Melo <span class="chip">Cerro Largo</span></div>
+      <div class="track"><div class="bar" style="width:76.6%"></div><span class="val">$ 65,11</span></div>
+    </div><div class="row" title="Teórico $ 65.65 · Real $ 66.58 · 19 días · 1.069 porciones">
+      <div class="lbl">La Paloma <span class="chip">Durazno</span></div>
+      <div class="track"><div class="bar" style="width:78.3%"></div><span class="val">$ 66,58</span></div>
+    </div><div class="row" title="Teórico $ 67.53 · Real $ 67.39 · 18 días · 2.300 porciones">
+      <div class="lbl">Liceo 5 Melo <span class="chip">Cerro Largo</span></div>
+      <div class="track"><div class="bar" style="width:79.3%"></div><span class="val">$ 67,39</span></div>
+    </div><div class="row" title="Teórico $ 69.84 · Real $ 68.15 · 17 días · 1.822 porciones">
+      <div class="lbl">UTU Melo <span class="chip">Cerro Largo</span></div>
+      <div class="track"><div class="bar" style="width:80.2%"></div><span class="val">$ 68,15</span></div>
+    </div><div class="row" title="Teórico $ 65.47 · Real $ 68.31 · 17 días · 2.070 porciones">
+      <div class="lbl">Pintadito <span class="chip">Artigas</span></div>
+      <div class="track"><div class="bar" style="width:80.4%"></div><span class="val">$ 68,31</span></div>
+    </div><div class="row" title="Teórico $ 70.23 · Real $ 69.31 · 19 días · 2.020 porciones">
+      <div class="lbl">San Gregorio <span class="chip">Tacuarembó</span></div>
+      <div class="track"><div class="bar" style="width:81.5%"></div><span class="val">$ 69,31</span></div>
+    </div><div class="row" title="Teórico $ 69.77 · Real $ 69.77 · 14 días · 2.010 porciones">
+      <div class="lbl">Liceo Santa Clara <span class="chip">Treinta y Tres</span></div>
+      <div class="track"><div class="bar" style="width:82.1%"></div><span class="val">$ 69,77</span></div>
+    </div><div class="row" title="Teórico $ 71.13 · Real $ 71.13 · 13 días · 1.291 porciones">
+      <div class="lbl">Liceo 3 (33) <span class="chip">Treinta y Tres</span></div>
+      <div class="track"><div class="bar" style="width:83.7%"></div><span class="val">$ 71,13</span></div>
+    </div><div class="row" title="Teórico $ 70.67 · Real $ 71.51 · 19 días · 2.205 porciones">
+      <div class="lbl">Liceo San Javier <span class="chip">Río Negro</span></div>
+      <div class="track"><div class="bar" style="width:84.1%"></div><span class="val">$ 71,51</span></div>
+    </div><div class="row" title="Teórico $ 79.99 · Real $ 81.23 · 19 días · 2.445 porciones">
+      <div class="lbl">Liceo Young <span class="chip">Río Negro</span></div>
+      <div class="track"><div class="bar" style="width:95.6%"></div><span class="val">$ 81,23</span></div>
+    </div></div>
+
+<h2>Agrupado por departamento</h2>
+<div class="depcard"><div class="dephead"><b>Rivera</b><span class="depavg">$ 63,31 promedio</span></div><div class="row sm"><div class="lbl">Tranqueras</div><div class="track"><div class="bar" style="width:73.7%"></div><span class="val">$ 62,68</span></div></div><div class="row sm"><div class="lbl">Liceo 3 Rivera</div><div class="track"><div class="bar" style="width:74.0%"></div><span class="val">$ 62,92</span></div></div><div class="row sm"><div class="lbl">Vichadero</div><div class="track"><div class="bar" style="width:76.2%"></div><span class="val">$ 64,73</span></div></div></div><div class="depcard"><div class="dephead"><b>Tacuarembó</b><span class="depavg">$ 64,34 promedio</span></div><div class="row sm"><div class="lbl">Liceo 6 Tacuarembó</div><div class="track"><div class="bar" style="width:73.2%"></div><span class="val">$ 62,21</span></div></div><div class="row sm"><div class="lbl">Liceo 4 Tacuarembó</div><div class="track"><div class="bar" style="width:74.4%"></div><span class="val">$ 63,25</span></div></div><div class="row sm"><div class="lbl">Ansina</div><div class="track"><div class="bar" style="width:74.8%"></div><span class="val">$ 63,58</span></div></div><div class="row sm"><div class="lbl">Paso de los Toros</div><div class="track"><div class="bar" style="width:76.1%"></div><span class="val">$ 64,66</span></div></div><div class="row sm"><div class="lbl">San Gregorio</div><div class="track"><div class="bar" style="width:81.5%"></div><span class="val">$ 69,31</span></div></div></div><div class="depcard"><div class="dephead"><b>Cerro Largo</b><span class="depavg">$ 66,23 promedio</span></div><div class="row sm"><div class="lbl">Liceo 4 Melo</div><div class="track"><div class="bar" style="width:76.6%"></div><span class="val">$ 65,11</span></div></div><div class="row sm"><div class="lbl">Liceo 5 Melo</div><div class="track"><div class="bar" style="width:79.3%"></div><span class="val">$ 67,39</span></div></div><div class="row sm"><div class="lbl">UTU Melo</div><div class="track"><div class="bar" style="width:80.2%"></div><span class="val">$ 68,15</span></div></div></div><div class="depcard"><div class="dephead"><b>Durazno</b><span class="depavg">$ 66,58 promedio</span></div><div class="row sm"><div class="lbl">La Paloma</div><div class="track"><div class="bar" style="width:78.3%"></div><span class="val">$ 66,58</span></div></div></div><div class="depcard"><div class="dephead"><b>Treinta y Tres</b><span class="depavg">$ 68,00 promedio</span></div><div class="row sm"><div class="lbl">Liceo 1 Cerro Chato</div><div class="track"><div class="bar" style="width:76.2%"></div><span class="val">$ 64,79</span></div></div><div class="row sm"><div class="lbl">Liceo Santa Clara</div><div class="track"><div class="bar" style="width:82.1%"></div><span class="val">$ 69,77</span></div></div><div class="row sm"><div class="lbl">Liceo 3 (33)</div><div class="track"><div class="bar" style="width:83.7%"></div><span class="val">$ 71,13</span></div></div></div><div class="depcard"><div class="dephead"><b>Artigas</b><span class="depavg">$ 68,31 promedio</span></div><div class="row sm"><div class="lbl">Pintadito</div><div class="track"><div class="bar" style="width:80.4%"></div><span class="val">$ 68,31</span></div></div></div><div class="depcard"><div class="dephead"><b>Río Negro</b><span class="depavg">$ 76,62 promedio</span></div><div class="row sm"><div class="lbl">Liceo San Javier</div><div class="track"><div class="bar" style="width:84.1%"></div><span class="val">$ 71,51</span></div></div><div class="row sm"><div class="lbl">Liceo Young</div><div class="track"><div class="bar" style="width:95.6%"></div><span class="val">$ 81,23</span></div></div></div>
+
+<h2>Octubre vs noviembre</h2>
+<div class="panel"><table>
+<tr><th>Servicio</th><th>Depto</th><th class="num">Real oct</th><th class="num">Real nov</th><th class="num">Δ</th><th class="num">Teórico nov</th><th class="num">Días</th><th class="num">Porciones</th></tr>
+<tr><td>Liceo 6 Tacuarembó</td><td class='mut'>Tacuarembó</td><td class='num'>$ 72.12</td><td class='num'>$ 62.21</td><td class='num down'>−9.91</td><td class='num'>$ 62.21</td><td class='num'>17</td><td class='num'>3.185</td></tr><tr><td>Tranqueras</td><td class='mut'>Rivera</td><td class='num'>$ 73.77</td><td class='num'>$ 62.68</td><td class='num down'>−11.09</td><td class='num'>$ 62.68</td><td class='num'>14</td><td class='num'>2.970</td></tr><tr><td>Liceo 3 Rivera</td><td class='mut'>Rivera</td><td class='num'>$ 72.69</td><td class='num'>$ 62.92</td><td class='num down'>−9.77</td><td class='num'>$ 63.07</td><td class='num'>15</td><td class='num'>3.311</td></tr><tr><td>Liceo 4 Tacuarembó</td><td class='mut'>Tacuarembó</td><td class='num'>$ 72.01</td><td class='num'>$ 63.25</td><td class='num down'>−8.76</td><td class='num'>$ 63.25</td><td class='num'>16</td><td class='num'>2.040</td></tr><tr><td>Ansina</td><td class='mut'>Tacuarembó</td><td class='num'>$ 72.07</td><td class='num'>$ 63.58</td><td class='num down'>−8.49</td><td class='num'>$ 63.58</td><td class='num'>17</td><td class='num'>2.210</td></tr><tr><td>Paso de los Toros</td><td class='mut'>Tacuarembó</td><td class='num'>$ 72.97</td><td class='num'>$ 64.66</td><td class='num down'>−8.31</td><td class='num'>$ 64.98</td><td class='num'>18</td><td class='num'>2.017</td></tr><tr><td>Vichadero</td><td class='mut'>Rivera</td><td class='num'>$ 73.74</td><td class='num'>$ 64.73</td><td class='num down'>−9.01</td><td class='num'>$ 64.73</td><td class='num'>17</td><td class='num'>2.231</td></tr><tr><td>Liceo 1 Cerro Chato</td><td class='mut'>Treinta y Tres</td><td class='num'>$ 76.59</td><td class='num'>$ 64.79</td><td class='num down'>−11.80</td><td class='num'>$ 64.79</td><td class='num'>16</td><td class='num'>2.375</td></tr><tr><td>Liceo 4 Melo</td><td class='mut'>Cerro Largo</td><td class='num'>$ 75.59</td><td class='num'>$ 65.11</td><td class='num down'>−10.48</td><td class='num'>$ 67.46</td><td class='num'>19</td><td class='num'>5.480</td></tr><tr><td>La Paloma</td><td class='mut'>Durazno</td><td class='num'>$ 73.65</td><td class='num'>$ 66.58</td><td class='num down'>−7.07</td><td class='num'>$ 65.65</td><td class='num'>19</td><td class='num'>1.069</td></tr><tr><td>Liceo 5 Melo</td><td class='mut'>Cerro Largo</td><td class='num'>$ 78.24</td><td class='num'>$ 67.39</td><td class='num down'>−10.85</td><td class='num'>$ 67.53</td><td class='num'>18</td><td class='num'>2.300</td></tr><tr><td>UTU Melo</td><td class='mut'>Cerro Largo</td><td class='num'>$ 76.70</td><td class='num'>$ 68.15</td><td class='num down'>−8.55</td><td class='num'>$ 69.84</td><td class='num'>17</td><td class='num'>1.822</td></tr><tr><td>Pintadito</td><td class='mut'>Artigas</td><td class='num'>$ 75.58</td><td class='num'>$ 68.31</td><td class='num down'>−7.27</td><td class='num'>$ 65.47</td><td class='num'>17</td><td class='num'>2.070</td></tr><tr><td>San Gregorio</td><td class='mut'>Tacuarembó</td><td class='num'>$ 76.91</td><td class='num'>$ 69.31</td><td class='num down'>−7.60</td><td class='num'>$ 70.23</td><td class='num'>19</td><td class='num'>2.020</td></tr><tr><td>Liceo Santa Clara</td><td class='mut'>Treinta y Tres</td><td class='num'>$ 76.57</td><td class='num'>$ 69.77</td><td class='num down'>−6.80</td><td class='num'>$ 69.77</td><td class='num'>14</td><td class='num'>2.010</td></tr><tr><td>Liceo 3 (33)</td><td class='mut'>Treinta y Tres</td><td class='num'>$ 74.43</td><td class='num'>$ 71.13</td><td class='num down'>−3.30</td><td class='num'>$ 71.13</td><td class='num'>13</td><td class='num'>1.291</td></tr><tr><td>Liceo San Javier</td><td class='mut'>Río Negro</td><td class='num'>$ 87.07</td><td class='num'>$ 71.51</td><td class='num down'>−15.56</td><td class='num'>$ 70.67</td><td class='num'>19</td><td class='num'>2.205</td></tr><tr><td>Liceo Young</td><td class='mut'>Río Negro</td><td class='num'>$ 86.65</td><td class='num'>$ 81.23</td><td class='num down'>−5.42</td><td class='num'>$ 79.99</td><td class='num'>19</td><td class='num'>2.445</td></tr>
+</table>
+<p class="note">Δ = cambio del costo real por porción. Todos los locales bajaron; la baja general viene del cambio de gramaje
+de carne (100 → 80 g desde el 3/11) y del menú. Días = días de noviembre con almuerzo costeado (los días con plato a $0 o sin carga quedan afuera, igual que en el Dashboard).</p></div>
+
+<h2>¿Por qué dan distinto si es "el mismo plato"?</h2>
+<div class="panel">
+<p><b class="hi">1 · El Gestor costea cada local con SUS propios precios de compra.</b>
+No hay tarifa única: el costo de cada ingrediente sale de la <i>última carga de compras de ese local en ICG</i>.
+Por eso el mismo plato, el mismo día, da distinto. Ejemplo real — <b>Ensalada completa de atún, lunes 3/11</b> (misma receta, mismo día):</p>
+<div class="row sm"><div class="lbl">Liceo 1 Cerro Chato / Sta. Clara</div><div class="track"><div class="bar b2" style="width:44.3%"></div><span class="val">$ 39,90</span></div></div><div class="row sm"><div class="lbl">Tranqueras</div><div class="track"><div class="bar b2" style="width:44.5%"></div><span class="val">$ 40,01</span></div></div><div class="row sm"><div class="lbl">Tacuarembó (L4, L6, Ansina, La Paloma)</div><div class="track"><div class="bar b2" style="width:44.5%"></div><span class="val">$ 40,04</span></div></div><div class="row sm"><div class="lbl">UTU Melo</div><div class="track"><div class="bar b2" style="width:45.4%"></div><span class="val">$ 40,88</span></div></div><div class="row sm"><div class="lbl">Liceo 5 Melo</div><div class="track"><div class="bar b2" style="width:45.9%"></div><span class="val">$ 41,29</span></div></div><div class="row sm"><div class="lbl">Vichadero</div><div class="track"><div class="bar b2" style="width:45.9%"></div><span class="val">$ 41,34</span></div></div><div class="row sm"><div class="lbl">Pintadito</div><div class="track"><div class="bar b2" style="width:60.6%"></div><span class="val">$ 54,55</span></div></div><div class="row sm"><div class="lbl">Liceo San Javier</div><div class="track"><div class="bar b2" style="width:71.7%"></div><span class="val">$ 64,50</span></div></div><div class="row sm"><div class="lbl">San Gregorio</div><div class="track"><div class="bar b2" style="width:92.3%"></div><span class="val">$ 83,06</span></div></div><div class="row sm"><div class="lbl">Liceo Young</div><div class="track"><div class="bar b2" style="width:93.8%"></div><span class="val">$ 84,42</span></div></div>
+<p class="note"><b>En Río Negro la diferencia es real:</b> Young y San Javier pagan la materia prima más cara que el resto
+(proveedores y fletes de la zona — confirmado por supervisión). Por eso terminan últimos en el ranking sin que sea un
+problema de cocina: con los mismos gramajes, el plato les cuesta más. Es el argumento central para defender:
+<b>el ranking compara costos, no gestión — para comparar gestión hay que mirar cada local contra sus propios precios</b>
+(teórico vs real, ajustes, sobrantes). En otros casos la diferencia sí parece error de carga en ICG: San Gregorio arrancó
+noviembre con la ensalada de atún a $ 83 y a mitad de mes quedó en $ 40. La propia app marca
+<b>35 artículos con costo al menos el doble en un almacén que en otro</b> para revisar (queda pendiente esa depuración).</p>
+<p><b class="hi">Ejemplos de nuestros locales en esa lista de alertas (mezcla de precios reales de zona y posibles errores de carga):</b></p>
+<ul class="note">
+<li><b>Liceo Young:</b> banana $ 122/kg (vs $ 2,25 el más barato), spaghetti $ 174/kg, tirabuzones $ 155/kg (Pintadito los tiene a $ 62), cebolla congelada $ 121/kg, esencia de vainilla $ 407/L</li>
+<li><b>Liceo San Javier:</b> lentejones $ 154/kg, choclo congelado $ 161/kg, brócoli $ 151/kg</li>
+<li><b>Liceo 3 (33):</b> albahaca $ 3.636/kg, café soluble $ 2.464/kg · <b>Santa Clara:</b> lechuga $ 300/kg, moñitas $ 172/kg</li>
+<li><b>UTU Melo:</b> polvo de hornear $ 710/kg · <b>Cerro Chato:</b> sal $ 79/kg · <b>Pintadito:</b> puré en copos $ 257/kg · <b>L6 Tbó:</b> porotos negros $ 139/kg · <b>L4 Melo:</b> porotos frutilla $ 162/kg</li>
+</ul>
+<p><b class="hi">2 · El menú que eligió cada local.</b> El plato principal explica la mayor parte de la brecha
+(promedio nov: $ 46,8 en Liceo 6 Tacuarembó vs $ 58,2 en Young), pero el postre también mueve:
+Liceo 3 (33) promedia $ 12,22 de postre por porción y Paso de los Toros $ 7,23.</p>
+<p><b class="hi">3 · La eficiencia de cada cocina.</b> Ajustes de porciones y modificaciones de receta:
+San Gregorio bajó casi $ 1 por porción ajustando; Pintadito sumó +$ 2,84 por porción por modificaciones.
+Y lo que no se carga (platos a $ 0, días sin registro) queda afuera y distorsiona el promedio del local.</p>
+<p class="note">Esa eficiencia no depende solo del equipo de cocina: pesa el margen de maniobra que otorga cada
+dirección y/o el referente PAE-ME en cada servicio — cuánta libertad hay para ajustar porciones, reutilizar
+sobrantes o adaptar el menú del día. Dos cocinas igual de prolijas pueden dar costos distintos si una tiene
+esa flexibilidad y la otra no.</p>
+</div>
+
+<h2>Foco Cerro Largo — mismos precios, distinto resultado</h2>
+<div class="panel">
+<div class="row sm"><div class="lbl">Liceo 4 Melo</div><div class="track"><div class="bar" style="width:76.6%"></div><span class="val">$ 65,11 (teórico $ 67,46)</span></div></div>
+<div class="row sm"><div class="lbl">Liceo 5 Melo</div><div class="track"><div class="bar" style="width:79.3%"></div><span class="val">$ 67,39 (teórico $ 67,53)</span></div></div>
+<div class="row sm"><div class="lbl">UTU Melo</div><div class="track"><div class="bar" style="width:80.2%"></div><span class="val">$ 68,15 (teórico $ 69,84)</span></div></div>
+<p class="note">Los tres compran en la misma ciudad y sus precios base son casi iguales (la ensalada de atún les da $ 40,2–41,3 a los tres).
+La diferencia de ~$ 3 viene del mix de menú de cada uno (qué platos y postres sirvió más veces) y de los ajustes diarios:
+L4 Melo es el que más ajusta a la baja (real $ 2,35 abajo del teórico). Es la comparación más limpia de "gestión pura":
+mismos precios, misma zona, y aun así hay diferencia — eso es lo que defiende el argumento de gestión.</p>
+</div>
+
+<h2>¿El Gestor nos da precios de proveedores para comparar compras?</h2>
+<div class="panel note">
+<p><b class="hi" style="color:var(--ink)">Sí.</b> La página <b>Materias primas</b> muestra, artículo por artículo, el último costo
+de cada almacén/local con fecha, y además compara automáticamente el más barato contra el más caro.
+Eso sirve exactamente para comparar compras: ver dónde se está comprando caro y con qué precio de referencia.</p>
+<p><b>Pero ojo antes de usarlo para "defender" el ranking:</b> en esa lista conviven dos cosas distintas —
+<b>precios reales de zona</b> (Río Negro compra más caro, y eso es información valiosa para negociar proveedores o
+centralizar compras) y <b>errores de carga en ICG</b> (unidad equivocada, kg vs unidad, decimal corrido).
+El paso previo es separar unos de otros artículo por artículo — esa depuración queda pendiente para otro momento;
+lo que sea error se corrige en ICG y el costo se recalcula.</p>
+</div>
+
+<h2>Calidad de datos del período</h2>
+<div class="panel note">
+<ul>
+<li><b>Octubre sí quedó completo con lo de Pintadito:</b> los días que se cargaron tarde (13 a 30/10, cargados en noviembre) ya están incluidos en este reporte (Pintadito octubre: 15 días costeados).</li>
+<li><b>Noviembre:</b> el Dashboard excluye 50 registros con plato a $ 0 (receta sin costear). Se concentran en el <b>24, 25 y 26/11</b> en casi todos los liceos — coincide con el menú especial sin receta costeada — y el <b>30/11</b> en varios locales. Esos días no están en los promedios.</li>
+<li>Registros con costo raro: L4 Melo 19/10 excluido (ajuste imposible, costo $ 0). La milanesa de pollo al pan de Paso de los Toros (24/11) figuraba a $ 12,88 la porción por un precio viejo erróneo; <b>se corrigió el 2/12 reabriendo y guardando el registro</b> (recalculó a $ 79,73 con el precio vigente, $ 69,59 la unidad) y este reporte ya la incluye corregida — por eso PDLT pasa de $ 60,45 a $ 64,66.</li>
+<li>Rivera 3/11 cargado con plato a $ 0 (excluido). Liceo 3 (33) tiene solo 13 días costeados en nov; Santa Clara y Tranqueras 14 — sus promedios son los menos firmes.</li>
+</ul>
+</div>
+
+<p class="note">Método: tabla "Registros: comida y componentes" del PDF detallado (Servicio: Todos) de cada mes.
+Costo real = teórico ± ajustes del día (los sobrantes no se descuentan, igual que en la plataforma).
+Se excluyen días con plato principal a $ 0, con porciones pedidas en 0 o con costo imposible.</p>
+
+</div></body></html>
